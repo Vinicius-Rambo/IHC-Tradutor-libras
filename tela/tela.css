@@ -1,0 +1,131 @@
+:root {
+  --fundo: #0f1a2b;
+  --cartao: #16243a;
+  --texto: #f3f6fb;
+  --suave: #9fb0c8;
+  --destaque: #ffd447;
+  --ouvindo: #3ddc84;
+  --gravando: #ff5252;
+  --transcrevendo: #ffb300;
+  --pausado: #78909c;
+
+  /* botão do VLibras (fica dentro de um shadow root) */
+  --vlibras-btn-focus-visible-outline: 2px solid #fff;
+  --vlibras-btn-focus-visible-shadow: 0 0 10px 4px #ffd447;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9em 1.6em;
+  background: var(--destaque);
+  color: #1a1a1a;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.pequeno { padding: 0.5em 1em; font-size: 0.9rem; }
+
+/* ---------- tela inicial ---------- */
+#inicio {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center;
+  background: var(--fundo);
+  padding: 1.5rem;
+}
+#inicio.escondido { display: none; }
+.cartao {
+  max-width: 26rem; text-align: center;
+  background: var(--cartao); border-radius: 1.5rem; padding: 2rem 1.5rem;
+}
+.logo { font-size: 4rem; }
+.cartao h1 { margin: 0.2em 0; }
+.cartao p { color: var(--suave); line-height: 1.4; }
+.cartao .aviso { font-size: 0.85rem; margin-top: 1.2rem; }
+
+/* ---------- painel ---------- */
+#painel {
+  height: 100%;
+  display: flex; flex-direction: column;
+  padding: 1rem;
+  /* deixa espaço para o avatar do VLibras, que aparece na lateral */
+  padding-right: min(42vw, 340px);
+}
+body.libras-esquerda #painel { padding-right: 1rem; padding-left: min(42vw, 340px); }
+
+header {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.05rem; color: var(--suave);
+}
+header #estado { flex: 1; }
+
+.indicador {
+  width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: var(--pausado);
+}
+.indicador.ouvindo { background: var(--ouvindo); }
+.indicador.gravando { background: var(--gravando); animation: pulsar 0.8s infinite alternate; }
+.indicador.transcrevendo { background: var(--transcrevendo); animation: pulsar 0.4s infinite alternate; }
+@keyframes pulsar { to { transform: scale(1.4); opacity: 0.6; } }
+
+#legenda {
+  flex: 1; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1rem 0;
+}
+#historico {
+  list-style: none; margin: 0; padding: 0;
+  color: var(--suave); font-size: 1.1rem;
+}
+#historico li {
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+}
+.atual {
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 700; line-height: 1.25;
+  margin: 0.6em 0 0;
+  cursor: pointer;
+}
+.atual.vazia { color: var(--suave); font-weight: 400; }
+
+#digitar { display: flex; gap: 0.5rem; }
+#digitar input {
+  flex: 1; min-width: 0;
+  font: inherit; padding: 0.6em 1em;
+  border-radius: 999px; border: 1px solid #2c3e5c;
+  background: var(--cartao); color: var(--texto);
+}
+
+@media (orientation: portrait) {
+  /* em pé: o avatar fica embaixo à direita, a legenda ocupa a largura toda */
+  #painel { padding-right: 1rem; padding-bottom: 45vh; }
+  body.libras-esquerda #painel { padding-left: 1rem; }
+}
+
+/* ---------- diagnóstico ---------- */
+#botao-diagnostico {
+  position: fixed; left: 0.5rem; bottom: 0.5rem; z-index: 20;
+  padding: 0.4em 0.6em; background: var(--cartao); color: var(--texto);
+  font-size: 1.1rem; opacity: 0.6;
+}
+#diagnostico {
+  position: fixed; left: 0.5rem; right: 0.5rem; bottom: 3.5rem; z-index: 20;
+  max-width: 32rem; max-height: 60vh; overflow: auto;
+  background: #0b1320; border: 1px solid #2c3e5c; border-radius: 1rem;
+  padding: 0.8rem 1rem; font-size: 0.9rem; line-height: 1.4;
+}
+#diagnostico.escondido { display: none; }
+#diagnostico ul { list-style: none; padding: 0; margin: 0.5rem 0 0.8rem; }
+#diagnostico li { padding: 0.15em 0; word-break: break-word; }

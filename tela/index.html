@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robô Libras</title>
+  <link rel="stylesheet" href="tela.css">
+</head>
+<body>
+  <!-- O navegador só libera microfone e som depois de um toque -->
+  <div id="inicio">
+    <div class="cartao">
+      <div class="logo">🤟</div>
+      <h1>Robô Libras</h1>
+      <p>Eu ouço o que você fala, escrevo na tela e traduzo para Libras.</p>
+      <button id="botao-iniciar">Toque para começar</button>
+      <p class="aviso">Permita o uso do microfone quando o navegador pedir.</p>
+    </div>
+  </div>
+
+  <main id="painel">
+    <header>
+      <span id="indicador" class="indicador"></span>
+      <span id="estado">Conectando…</span>
+      <button id="botao-pausa" class="pequeno">Pausar</button>
+    </header>
+
+    <section id="legenda">
+      <ol id="historico"></ol>
+      <p id="atual" class="atual">Fale alguma coisa…</p>
+    </section>
+
+    <form id="digitar">
+      <input id="campo" type="text" placeholder="Ou digite uma frase para traduzir" autocomplete="off">
+      <button type="submit" class="pequeno">Traduzir</button>
+    </form>
+  </main>
+
+  <!-- Painel de diagnóstico: toque no 🔧 para abrir -->
+  <button id="botao-diagnostico" title="Diagnóstico">🔧</button>
+  <div id="diagnostico" class="escondido">
+    <strong>Diagnóstico</strong>
+    <ul id="diag-lista"></ul>
+    <button id="diag-testar" class="pequeno">Testar tradução</button>
+  </div>
+
+  <!-- diagnostico.js vem primeiro e é escrito em JS antigo para funcionar
+       até em Chrome velho e conseguir mostrar os erros dos outros scripts -->
+  <script src="diagnostico.js"></script>
+  <!-- O VLibras (https://vlibras.gov.br/app/vlibras-plugin.js) é carregado pelo tela.js -->
+  <script src="tela.js"></script>
+</body>
+</html>

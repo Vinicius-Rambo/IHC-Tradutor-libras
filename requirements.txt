@@ -1,0 +1,15 @@
+# Servidor e conexão com o celular
+fastapi
+uvicorn[standard]
+
+# Áudio
+numpy
+
+# Transcrição (fala -> texto), offline
+# onnx-asr com o modelo Parakeet TDT 0.6B v3 em int8
+# [cpu] instala o onnxruntime, [hub] instala o huggingface_hub para baixar o modelo
+onnx-asr[cpu,hub]
+
+# Alternativa mais leve (MOTOR_ENTENDIMENTO = "whisper")
+faster-whisper
+av<19   # a versão 19 do av quebrou a compatibilidade com o Whisper
